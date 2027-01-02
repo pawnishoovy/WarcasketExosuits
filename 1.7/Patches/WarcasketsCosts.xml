@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Balance: warcaskets used to entomb their pilot for life, and were priced for it. As exosuits, the industrial ones were a fraction of
+    the cost of power armor with the same protection. Spacer ones are left as they are.
+
+    Only the crafted modules change. The worn parts keep VFE Pirates' costs, so raiders' gear is worth the same as before.
+    Has to load after Warcaskets.xml, which makes the modules.
+-->
+<Patch>
+    <!-- Cheap: the first way into a suit, still only steel and components. -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_Warcasket_Warcasket_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>5</ComponentIndustrial>
+                <Steel>220</Steel>
+                <Uranium>20</Uranium>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketHelmet_Warcasket_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>3</ComponentIndustrial>
+                <Steel>100</Steel>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketShoulders_Warcasket_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <Steel>100</Steel>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_Warcasket_Recon_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>8</ComponentIndustrial>
+                <Steel>220</Steel>
+                <Uranium>20</Uranium>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketHelmet_Recon_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>2</ComponentIndustrial>
+                <Steel>100</Steel>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketShoulders_Recon_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <Steel>100</Steel>
+            </costList>
+        </value>
+    </Operation>
+
+    <!-- Marine: a little plasteel and devilstrand on top. -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_Warcasket_Marine_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>10</ComponentIndustrial>
+                <Steel>250</Steel>
+                <Plasteel>40</Plasteel>
+                <Uranium>40</Uranium>
+                <DevilstrandCloth>20</DevilstrandCloth>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketHelmet_Marine_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>2</ComponentIndustrial>
+                <Steel>100</Steel>
+                <Plasteel>15</Plasteel>
+                <DevilstrandCloth>10</DevilstrandCloth>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketShoulders_Marine_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <Steel>100</Steel>
+                <Plasteel>20</Plasteel>
+            </costList>
+        </value>
+    </Operation>
+
+    <!-- Heavy: plasteel takes the place of most of the steel, at about half of what spacer suits take. -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_Warcasket_Cataphract_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>12</ComponentIndustrial>
+                <Steel>100</Steel>
+                <Plasteel>140</Plasteel>
+                <Uranium>50</Uranium>
+                <DevilstrandCloth>45</DevilstrandCloth>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketHelmet_Cataphract_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>4</ComponentIndustrial>
+                <Steel>30</Steel>
+                <Plasteel>30</Plasteel>
+                <DevilstrandCloth>15</DevilstrandCloth>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketShoulders_Cataphract_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <Steel>70</Steel>
+                <Plasteel>55</Plasteel>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_Warcasket_Hazard_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>9</ComponentIndustrial>
+                <Steel>150</Steel>
+                <Plasteel>70</Plasteel>
+                <Uranium>50</Uranium>
+                <DevilstrandCloth>100</DevilstrandCloth>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketHelmet_Hazard_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>7</ComponentIndustrial>
+                <Steel>50</Steel>
+                <Plasteel>30</Plasteel>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketShoulders_Hazard_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <Steel>100</Steel>
+                <Plasteel>20</Plasteel>
+                <DevilstrandCloth>50</DevilstrandCloth>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_Warcasket_Aerial_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>17</ComponentIndustrial>
+                <Steel>120</Steel>
+                <Plasteel>110</Plasteel>
+                <Uranium>50</Uranium>
+                <DevilstrandCloth>30</DevilstrandCloth>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketHelmet_Aerial_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>7</ComponentIndustrial>
+                <Steel>40</Steel>
+                <Plasteel>25</Plasteel>
+                <DevilstrandCloth>10</DevilstrandCloth>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketShoulders_Aerial_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <Steel>40</Steel>
+                <Plasteel>40</Plasteel>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_Warcasket_Shock_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>21</ComponentIndustrial>
+                <Steel>100</Steel>
+                <Plasteel>120</Plasteel>
+                <Uranium>50</Uranium>
+                <DevilstrandCloth>35</DevilstrandCloth>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketHelmet_Shock_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>9</ComponentIndustrial>
+                <Steel>30</Steel>
+                <Plasteel>30</Plasteel>
+                <DevilstrandCloth>15</DevilstrandCloth>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketShoulders_Shock_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <Steel>70</Steel>
+                <Plasteel>40</Plasteel>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_Warcasket_Barrage_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>17</ComponentIndustrial>
+                <Steel>120</Steel>
+                <Plasteel>150</Plasteel>
+                <Uranium>50</Uranium>
+                <DevilstrandCloth>45</DevilstrandCloth>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketHelmet_Barrage_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <ComponentIndustrial>7</ComponentIndustrial>
+                <Steel>40</Steel>
+                <Plasteel>35</Plasteel>
+                <DevilstrandCloth>15</DevilstrandCloth>
+            </costList>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketShoulders_Barrage_Module"]/costList</xpath>
+        <value>
+            <costList>
+                <Steel>90</Steel>
+                <Plasteel>55</Plasteel>
+            </costList>
+        </value>
+    </Operation>
+
+    <!-- WarCasket Expanded, by the same rules. GuardianX is its industrial guardian, not VFE Pirates' spacer one. -->
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>WarCasket Expanded</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Warcasket_Sentinel_Module"]/costList</xpath>
+                    <value>
+                        <costList>
+                            <ComponentIndustrial>7</ComponentIndustrial>
+                            <Steel>220</Steel>
+                            <Uranium>20</Uranium>
+                        </costList>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="WarcasketHelmet_Sentinel_Module"]/costList</xpath>
+                    <value>
+                        <costList>
+                            <ComponentIndustrial>2</ComponentIndustrial>
+                            <Steel>100</Steel>
+                        </costList>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="WarcasketShoulders_Sentinel_Module"]/costList</xpath>
+                    <value>
+                        <costList>
+                            <Steel>100</Steel>
+                        </costList>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Warcasket_Tyrant_Module"]/costList</xpath>
+                    <value>
+                        <costList>
+                            <ComponentIndustrial>5</ComponentIndustrial>
+                            <ComponentSpacer>1</ComponentSpacer>
+                            <Steel>130</Steel>
+                            <Plasteel>30</Plasteel>
+                            <Uranium>30</Uranium>
+                            <DevilstrandCloth>15</DevilstrandCloth>
+                        </costList>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="WarcasketHelmet_Tyrant_Module"]/costList</xpath>
+                    <value>
+                        <costList>
+                            <ComponentIndustrial>3</ComponentIndustrial>
+                            <ComponentSpacer>1</ComponentSpacer>
+                            <Steel>40</Steel>
+                            <Plasteel>10</Plasteel>
+                            <DevilstrandCloth>5</DevilstrandCloth>
+                        </costList>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="WarcasketShoulders_Tyrant_Module"]/costList</xpath>
+                    <value>
+                        <costList>
+                            <Steel>80</Steel>
+                            <Plasteel>10</Plasteel>
+                        </costList>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Warcasket_GuardianX_Module"]/costList</xpath>
+                    <value>
+                        <costList>
+                            <ComponentIndustrial>8</ComponentIndustrial>
+                            <Steel>100</Steel>
+                            <Plasteel>110</Plasteel>
+                            <Uranium>30</Uranium>
+                            <DevilstrandCloth>35</DevilstrandCloth>
+                        </costList>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="WarcasketHelmet_GuardianX_Module"]/costList</xpath>
+                    <value>
+                        <costList>
+                            <ComponentIndustrial>2</ComponentIndustrial>
+                            <Steel>30</Steel>
+                            <Plasteel>25</Plasteel>
+                            <Uranium>10</Uranium>
+                            <DevilstrandCloth>15</DevilstrandCloth>
+                        </costList>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="WarcasketShoulders_GuardianX_Module"]/costList</xpath>
+                    <value>
+                        <costList>
+                            <Steel>70</Steel>
+                            <Plasteel>40</Plasteel>
+                            <Uranium>20</Uranium>
+                        </costList>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="Warcasket_Centurion_Module"]/costList</xpath>
+                    <value>
+                        <costList>
+                            <ComponentIndustrial>6</ComponentIndustrial>
+                            <SignalChip>2</SignalChip>
+                            <Steel>100</Steel>
+                            <Plasteel>110</Plasteel>
+                            <Uranium>30</Uranium>
+                            <DevilstrandCloth>35</DevilstrandCloth>
+                        </costList>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="WarcasketHelmet_Centurion_Module"]/costList</xpath>
+                    <value>
+                        <costList>
+                            <ComponentIndustrial>4</ComponentIndustrial>
+                            <SignalChip>1</SignalChip>
+                            <Steel>30</Steel>
+                            <Plasteel>25</Plasteel>
+                            <Uranium>10</Uranium>
+                            <DevilstrandCloth>15</DevilstrandCloth>
+                        </costList>
+                    </value>
+                </li>
+                <li Class="PatchOperationReplace">
+                    <xpath>Defs/ThingDef[defName="WarcasketShoulders_Centurion_Module"]/costList</xpath>
+                    <value>
+                        <costList>
+                            <SignalChip>1</SignalChip>
+                            <Steel>70</Steel>
+                            <Plasteel>40</Plasteel>
+                            <Uranium>20</Uranium>
+                        </costList>
+                    </value>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

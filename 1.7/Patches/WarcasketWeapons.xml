@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <!--
+        Warcasket weapons use Fortified Features Framework's heavy weapon tiers instead of needing a warcasket.
+        StandardAutomatroid takes strong bionic arms, powered armor and exosuits.
+
+        Vanilla Expanded's HeavyWeapon entry is switched off, not removed: other exosuit mods patch their suits into it,
+        and the code copies those to the tier.
+    -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef/modExtensions[li[@Class="VEF.Weapons.HeavyWeapon"]/supportedTraits/li[text()="VFEP_WarcasketTrait"]]</xpath>
+        <value>
+            <li Class="Fortified.HeavyEquippableExtension">
+                <EquippableDef>StandardAutomatroid</EquippableDef>
+            </li>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef/modExtensions/li[@Class="VEF.Weapons.HeavyWeapon"][supportedTraits/li[text()="VFEP_WarcasketTrait"]]/isHeavy</xpath>
+        <value>
+            <isHeavy>false</isHeavy>
+        </value>
+    </Operation>
+
+    <!--
+        VFE Pirates builds these weapons as crates that turn into the weapon when equipped, always at normal quality.
+        They get ordinary recipes instead. Weapons that cost advanced components use the spacer bench.
+    -->
+    <Operation Class="WarcasketExosuits.PatchOperationCraftCratedWeapons">
+        <industrial>
+            <recipeUser>TableMachining</recipeUser>
+            <crafting>6</crafting>
+        </industrial>
+        <spacer>
+            <recipeUser>FabricationBench</recipeUser>
+            <crafting>8</crafting>
+        </spacer>
+        <recipeMaker>
+            <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+            <workSkill>Crafting</workSkill>
+            <effectWorking>Smith</effectWorking>
+            <soundWorking>Recipe_Machining</soundWorking>
+        </recipeMaker>
+    </Operation>
+
+    <!-- Out of the build menu. The defs stay, so crates in existing saves still work. -->
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/ThingDef[comps/li/weaponToEquip or @Name="VFEP_WarcasketWeaponBoxBase"]/designationCategory</xpath>
+    </Operation>
+</Patch>

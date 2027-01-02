@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Warcaskets temperature patch replaces these bodies' whole stat lists. When it loads after Combat Extended, that puts back vanilla armor
+    (about 2 mm RHA) and drops the bulk and energy shield stats. This restores Combat Extended's values and keeps the insulation.
+    A missing Bulk is the sign that it happened.
+-->
+<Patch>
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Combat Extended</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <li Class="PatchOperationConditional">
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Hazard"]/statBases[not(Bulk)]</xpath>
+                    <match Class="PatchOperationSequence">
+                        <operations>
+                            <li Class="PatchOperationReplace">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Hazard"]/statBases/ArmorRating_Sharp</xpath>
+                                <value>
+                                    <ArmorRating_Sharp>20</ArmorRating_Sharp>
+                                </value>
+                            </li>
+                            <li Class="PatchOperationReplace">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Hazard"]/statBases/ArmorRating_Blunt</xpath>
+                                <value>
+                                    <ArmorRating_Blunt>50</ArmorRating_Blunt>
+                                </value>
+                            </li>
+                            <li Class="PatchOperationAdd">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Hazard"]/statBases</xpath>
+                                <value>
+                                    <Bulk>200</Bulk>
+                                    <WornBulk>20</WornBulk>
+                                    <ArmorRating_Electric>1</ArmorRating_Electric>
+                                </value>
+                            </li>
+                        </operations>
+                    </match>
+                </li>
+                <li Class="PatchOperationConditional">
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Siegebreaker"]/statBases[not(Bulk)]</xpath>
+                    <match Class="PatchOperationSequence">
+                        <operations>
+                            <li Class="PatchOperationReplace">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Siegebreaker"]/statBases/ArmorRating_Sharp</xpath>
+                                <value>
+                                    <ArmorRating_Sharp>36</ArmorRating_Sharp>
+                                </value>
+                            </li>
+                            <li Class="PatchOperationReplace">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Siegebreaker"]/statBases/ArmorRating_Blunt</xpath>
+                                <value>
+                                    <ArmorRating_Blunt>90</ArmorRating_Blunt>
+                                </value>
+                            </li>
+                            <li Class="PatchOperationAdd">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Siegebreaker"]/statBases</xpath>
+                                <value>
+                                    <Bulk>275</Bulk>
+                                    <WornBulk>35</WornBulk>
+                                    <EnergyShieldEnergyMax>3.75</EnergyShieldEnergyMax>
+                                    <EnergyShieldRechargeRate>0.015</EnergyShieldRechargeRate>
+                                </value>
+                            </li>
+                        </operations>
+                    </match>
+                </li>
+                <li Class="PatchOperationConditional">
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Guardian"]/statBases[not(Bulk)]</xpath>
+                    <match Class="PatchOperationSequence">
+                        <operations>
+                            <li Class="PatchOperationReplace">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Guardian"]/statBases/ArmorRating_Sharp</xpath>
+                                <value>
+                                    <ArmorRating_Sharp>36</ArmorRating_Sharp>
+                                </value>
+                            </li>
+                            <li Class="PatchOperationReplace">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Guardian"]/statBases/ArmorRating_Blunt</xpath>
+                                <value>
+                                    <ArmorRating_Blunt>110</ArmorRating_Blunt>
+                                </value>
+                            </li>
+                            <li Class="PatchOperationAdd">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Guardian"]/statBases</xpath>
+                                <value>
+                                    <Bulk>275</Bulk>
+                                    <WornBulk>35</WornBulk>
+                                    <EnergyShieldEnergyMax>2.25</EnergyShieldEnergyMax>
+                                    <EnergyShieldRechargeRate>0.015</EnergyShieldRechargeRate>
+                                </value>
+                            </li>
+                        </operations>
+                    </match>
+                </li>
+                <li Class="PatchOperationConditional">
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Controller"]/statBases[not(Bulk)]</xpath>
+                    <match Class="PatchOperationSequence">
+                        <operations>
+                            <li Class="PatchOperationReplace">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Controller"]/statBases/ArmorRating_Sharp</xpath>
+                                <value>
+                                    <ArmorRating_Sharp>36</ArmorRating_Sharp>
+                                </value>
+                            </li>
+                            <li Class="PatchOperationReplace">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Controller"]/statBases/ArmorRating_Blunt</xpath>
+                                <value>
+                                    <ArmorRating_Blunt>90</ArmorRating_Blunt>
+                                </value>
+                            </li>
+                            <li Class="PatchOperationAdd">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Controller"]/statBases</xpath>
+                                <value>
+                                    <Bulk>275</Bulk>
+                                    <WornBulk>35</WornBulk>
+                                    <EnergyShieldEnergyMax>2.25</EnergyShieldEnergyMax>
+                                    <EnergyShieldRechargeRate>0.015</EnergyShieldRechargeRate>
+                                </value>
+                            </li>
+                        </operations>
+                    </match>
+                </li>
+                <li Class="PatchOperationConditional">
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Sarcophagus"]/statBases[not(Bulk)]</xpath>
+                    <match Class="PatchOperationSequence">
+                        <operations>
+                            <li Class="PatchOperationReplace">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Sarcophagus"]/statBases/ArmorRating_Sharp</xpath>
+                                <value>
+                                    <ArmorRating_Sharp>36</ArmorRating_Sharp>
+                                </value>
+                            </li>
+                            <li Class="PatchOperationReplace">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Sarcophagus"]/statBases/ArmorRating_Blunt</xpath>
+                                <value>
+                                    <ArmorRating_Blunt>90</ArmorRating_Blunt>
+                                </value>
+                            </li>
+                            <li Class="PatchOperationAdd">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Sarcophagus"]/statBases</xpath>
+                                <value>
+                                    <Bulk>275</Bulk>
+                                    <WornBulk>35</WornBulk>
+                                    <EnergyShieldEnergyMax>2.25</EnergyShieldEnergyMax>
+                                    <EnergyShieldRechargeRate>0.015</EnergyShieldRechargeRate>
+                                </value>
+                            </li>
+                        </operations>
+                    </match>
+                </li>
+                <li Class="PatchOperationConditional">
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Brute"]/statBases[not(Bulk)]</xpath>
+                    <match Class="PatchOperationSequence">
+                        <operations>
+                            <li Class="PatchOperationReplace">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Brute"]/statBases/ArmorRating_Sharp</xpath>
+                                <value>
+                                    <ArmorRating_Sharp>36</ArmorRating_Sharp>
+                                </value>
+                            </li>
+                            <li Class="PatchOperationReplace">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Brute"]/statBases/ArmorRating_Blunt</xpath>
+                                <value>
+                                    <ArmorRating_Blunt>110</ArmorRating_Blunt>
+                                </value>
+                            </li>
+                            <li Class="PatchOperationAdd">
+                                <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Brute"]/statBases</xpath>
+                                <value>
+                                    <Bulk>275</Bulk>
+                                    <WornBulk>35</WornBulk>
+                                    <EnergyShieldEnergyMax>7.5</EnergyShieldEnergyMax>
+                                    <EnergyShieldRechargeRate>0.075</EnergyShieldRechargeRate>
+                                </value>
+                            </li>
+                        </operations>
+                    </match>
+                </li>
+            </operations>
+        </match>
+    </Operation>
+</Patch>

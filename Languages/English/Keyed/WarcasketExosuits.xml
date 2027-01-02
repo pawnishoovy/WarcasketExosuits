@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <WCX.FoundryDisabled>warcaskets are exosuits now, use a maintenance gantry</WCX.FoundryDisabled>
+
+    <WCX.SarcophagusBroken>{0}'s sarcophagus is wrecked but is still keeping {0} alive. {0} will start taking hits directly.</WCX.SarcophagusBroken>
+    <WCX.SarcophagusGearOffWarning>The sarcophagus is keeping {0} alive. {0} will die on getting out.\n\nYou need to dock for maintenance and heal {0} first to keep them alive.</WCX.SarcophagusGearOffWarning>
+    <WCX.SarcophagusGearOffInjuries>{0} is too injured to survive without the sarcophagus.\n\nTending alone won't help, keep {0} healing in the suit for about {1} for exit to be safe.</WCX.SarcophagusGearOffInjuries>
+    <WCX.SarcophagusGearOffBleeding>{0} will bleed to death in {1} if they exit without treatment.\n\nYou need to dock for maintenance and tend {0}'s wounds first to keep them alive.</WCX.SarcophagusGearOffBleeding>
+
+    <WCX.Legacy.Title>Old warcaskets found</WCX.Legacy.Title>
+    <WCX.Legacy.Text>There are {0} pawn(s) or corpse(s) with old-style warcasket gear or traits, from before Warcasket Exosuits was added:\n\n{1}\n\nGear and traits for corpses and your pawns will be removed, other faction pawns will be given exosuit versions.\n\nTo undo this, leave without saving.</WCX.Legacy.Text>
+    <WCX.Legacy.Dead>(dead)</WCX.Legacy.Dead>
+    <WCX.Legacy.More>and {0} more</WCX.Legacy.More>
+</LanguageData>

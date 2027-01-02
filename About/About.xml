@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+    <name>Warcasket Exosuits</name>
+    <author>thepawn</author>
+    <supportedVersions>
+        <li>1.7</li>
+    </supportedVersions>
+    <packageId>thepawn.WarcasketExosuits</packageId>
+    <description>Turns warcaskets from Vanilla Factions Expanded - Pirates into Exosuit Framework exosuits and removes permanent entombing. Craft modules and fit them together at a maintenance gantry like any other exosuit. Also any strong-enough pawn can now use warcasket weapons, including other exosuits.
+
+Load this after every mod that adds or rebalances warcaskets.</description>
+    <modDependencies>
+        <li>
+            <packageId>brrainz.harmony</packageId>
+            <displayName>Harmony</displayName>
+            <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+        </li>
+        <li>
+            <packageId>OskarPotocki.VFE.Pirates</packageId>
+            <displayName>Vanilla Factions Expanded - Pirates</displayName>
+            <steamWorkshopUrl>steam://url/CommunityFilePage/2723801948</steamWorkshopUrl>
+        </li>
+        <li>
+            <packageId>Aoba.Exosuit.Framework</packageId>
+            <displayName>Exosuit Framework</displayName>
+            <steamWorkshopUrl>steam://url/CommunityFilePage/3352894993</steamWorkshopUrl>
+        </li>
+        <li>
+            <packageId>AOBA.Framework</packageId>
+            <displayName>Fortified Features Framework</displayName>
+            <steamWorkshopUrl>steam://url/CommunityFilePage/3498575851</steamWorkshopUrl>
+        </li>
+    </modDependencies>
+    <!-- Parts are converted at patch time, so anything that adds or rebalances warcaskets has to load first. -->
+    <loadAfter>
+        <li>brrainz.harmony</li>
+        <li>OskarPotocki.VFE.Pirates</li>
+        <li>Aoba.Exosuit.Framework</li>
+        <li>AOBA.Framework</li>
+        <li>Aoba.DeadManSwitch.MobileDragoon</li>
+        <li>CETeam.CombatExtended</li>
+        <li>Aoba.WarCasket</li>
+        <li>Aoba.GeryKnights.Dreadnought</li>
+        <li>sarg.alphamechs</li>
+        <li>FluffyTowels.warcaskethaulpatch</li>
+        <li>Kimo.Warcaskets.Temperature</li>
+        <li>kentington.saveourship2</li>
+        <li>vanillaexpanded.gravship</li>
+        <li>CE.IfItWas.Good</li>
+        <li>aa.warcaskets.rw</li>
+        <li>ia.royalwarcasket.rw</li>
+        <li>Uveren.RoyalWarcaskets</li>
+        <li>notdvd.eventide</li>
+        <li>840.Tach.GWarCasket</li>
+        <li>Buffsboy474.SMWarcaskets.Ideology.Testing.cz</li>
+    </loadAfter>
+</ModMetaData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <Exosuit.ModuleCapabilityDef>
+        <defName>WCX_Cap_LifeSupport</defName>
+        <label>life support</label>
+        <description>The Sarcophagus Warcasket links with its pilot and handles all necessary-for-life functions for as long as it's on. It'll get wrecked and let hits through but those hits won't kill the pilot unless the brain is destroyed. Take care you don't take an extremely injured pilot out of a Sarcophagus though, since they might die on the spot from the shock or bleed out rapidly. You can heal pilots in suits by docking at a maintenance gantry, including surgery to replace critical parts.</description>
+        <workerClass>WarcasketExosuits.CapabilityWorker_LifeSupport</workerClass>
+        <persistsWhenWrecked>true</persistsWhenWrecked>
+    </Exosuit.ModuleCapabilityDef>
+</Defs>

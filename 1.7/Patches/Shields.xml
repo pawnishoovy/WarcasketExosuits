@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Balance: these shields were made for suits that could never be taken off. An attacker now has to get through the suit's structure too.
+
+    Damage a full set's shield takes at normal quality, and what it recharges per second:
+                                      Combat Extended     without
+        Brute                         165, 5.9            110, 3.9
+        Sarcophagus                   30, 0.9             50, 1
+        others (siegebreaker armor)   60, 1.8             100, 2
+
+    EnergyShieldEnergyMax is in hundreds, and EnergyShieldRechargeRate is a share of the maximum. Brute shoulders add 50% to the maximum
+    and mech master shoulders 25%, so their bodies have less.
+    The Brute's gauge reads the same as a shield belt's, but a belt loses 3.3 per point of damage and these lose 1.
+    Has to load after CombatExtendedStats.xml, which can add these stats.
+-->
+<Patch>
+    <!-- Warcaskets temperature patch can remove the stats, so they might not be there. -->
+    <Operation Class="PatchOperationRemove">
+        <success>Always</success>
+        <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Brute" or defName="VFEP_Warcasket_Sarcophagus" or defName="VFEP_Warcasket_Siegebreaker" or defName="VFEP_Warcasket_Guardian" or defName="VFEP_Warcasket_Controller" or defName="VFEP_Warcasket_MechController"]/statBases/*[self::EnergyShieldEnergyMax or self::EnergyShieldRechargeRate]</xpath>
+    </Operation>
+
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Combat Extended</li>
+        </mods>
+        <match Class="PatchOperationSequence">
+            <operations>
+                <li Class="PatchOperationAdd">
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Brute"]/statBases</xpath>
+                    <value>
+                        <EnergyShieldEnergyMax>1.1</EnergyShieldEnergyMax>
+                        <EnergyShieldRechargeRate>0.036</EnergyShieldRechargeRate>
+                    </value>
+                </li>
+                <li Class="PatchOperationAdd">
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Sarcophagus"]/statBases</xpath>
+                    <value>
+                        <EnergyShieldEnergyMax>0.3</EnergyShieldEnergyMax>
+                        <EnergyShieldRechargeRate>0.03</EnergyShieldRechargeRate>
+                    </value>
+                </li>
+                <li Class="PatchOperationAdd">
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Siegebreaker" or defName="VFEP_Warcasket_Guardian" or defName="VFEP_Warcasket_Controller"]/statBases</xpath>
+                    <value>
+                        <EnergyShieldEnergyMax>0.6</EnergyShieldEnergyMax>
+                        <EnergyShieldRechargeRate>0.03</EnergyShieldRechargeRate>
+                    </value>
+                </li>
+                <li Class="PatchOperationAdd">
+                    <success>Always</success>
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_MechController"]/statBases</xpath>
+                    <value>
+                        <EnergyShieldEnergyMax>0.48</EnergyShieldEnergyMax>
+                        <EnergyShieldRechargeRate>0.03</EnergyShieldRechargeRate>
+                    </value>
+                </li>
+            </operations>
+        </match>
+        <nomatch Class="PatchOperationSequence">
+            <operations>
+                <li Class="PatchOperationAdd">
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Brute"]/statBases</xpath>
+                    <value>
+                        <EnergyShieldEnergyMax>0.735</EnergyShieldEnergyMax>
+                        <EnergyShieldRechargeRate>0.036</EnergyShieldRechargeRate>
+                    </value>
+                </li>
+                <li Class="PatchOperationAdd">
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Sarcophagus"]/statBases</xpath>
+                    <value>
+                        <EnergyShieldEnergyMax>0.5</EnergyShieldEnergyMax>
+                        <EnergyShieldRechargeRate>0.02</EnergyShieldRechargeRate>
+                    </value>
+                </li>
+                <li Class="PatchOperationAdd">
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Siegebreaker" or defName="VFEP_Warcasket_Guardian" or defName="VFEP_Warcasket_Controller"]/statBases</xpath>
+                    <value>
+                        <EnergyShieldEnergyMax>1</EnergyShieldEnergyMax>
+                        <EnergyShieldRechargeRate>0.02</EnergyShieldRechargeRate>
+                    </value>
+                </li>
+                <li Class="PatchOperationAdd">
+                    <success>Always</success>
+                    <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_MechController"]/statBases</xpath>
+                    <value>
+                        <EnergyShieldEnergyMax>0.8</EnergyShieldEnergyMax>
+                        <EnergyShieldRechargeRate>0.02</EnergyShieldRechargeRate>
+                    </value>
+                </li>
+            </operations>
+        </nomatch>
+    </Operation>
+
+    <!-- The worn part is made anew each time someone boards, which would refill the shield. Siegebreaker armor starts empty too. -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VFEPirates.WarcasketDef/comps/li[@Class="VEF.Apparels.CompProperties_ShieldBubble"]/chargeFullyWhenMade</xpath>
+        <value>
+            <chargeFullyWhenMade>false</chargeFullyWhenMade>
+        </value>
+    </Operation>
+
+    <!-- Its blast is as strong as the shield. See ShieldDetonation.cs. -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VFEPirates.WarcasketDef/verbs/li/verbClass[text()="VFEPirates.Verb_ShieldDetonation"]</xpath>
+        <value>
+            <verbClass>WarcasketExosuits.ShieldDetonation</verbClass>
+        </value>
+    </Operation>
+</Patch>

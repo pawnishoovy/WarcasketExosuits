@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <!-- No entombment: these grant the warcasket trait when worn and the shellcasket trait when removed. -->
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/VFEPirates.WarcasketDef/modExtensions/li/traitsOnEquip</xpath>
+    </Operation>
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/VFEPirates.WarcasketDef/modExtensions/li/traitsOnUnequip</xpath>
+    </Operation>
+
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VFEPirates.WarcasketDef/modExtensions/li/secondaryApparelGraphics/li[text()="VFEP_Warcasket_Bodysuit"]</xpath>
+        <value>
+            <li>WCX_Bodysuit</li>
+        </value>
+    </Operation>
+
+    <!--
+        Converts every warcasket part, add-ons included. The first slot whose flag is set on a part is used.
+
+        thingClass              class of the worn part
+        labelSuffix             added to the item's label
+        hitPoints               structure points, before the tier's factor. A basic set comes out a little over MobileDragoon's AT34, the heaviest at its PV8.
+        hitPointsPerMass        structure points added per kg, also before the tier's factor
+        carryingCapacityPerMass load capacity per kg; has to cover the mass of every fitted module or the suit moves at half speed
+        statBases               added to the worn part unless it already has the stat
+        apparel                 replaces these fields on the worn part
+        layers                  render layers; the part's own offsets and scale are kept
+        recipeMaker             for the item; work is multiplied by the tier's factor
+
+        Slots, apparel layers and body parts follow MobileDragoon.
+    -->
+    <Operation Class="WarcasketExosuits.PatchOperationConvertWarcaskets">
+        <slots>
+            <li>
+                <flag>isArmor</flag>
+                <slot>Core</slot>
+                <thingClass>WarcasketExosuits.WarcasketCore</thingClass>
+                <labelSuffix> core module</labelSuffix>
+                <hitPoints>60</hitPoints>
+                <hitPointsPerMass>1.5</hitPointsPerMass>
+                <carryingCapacityPerMass>3</carryingCapacityPerMass>
+                <statBases>
+                    <!-- A core's own speed replaces the pilot's, then every module's offset (the core's included) is added. This is a human's base speed. -->
+                    <MoveSpeed>4.6</MoveSpeed>
+                </statBases>
+                <apparel>
+                    <parentTagDef>WGApparelBody</parentTagDef>
+                    <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+                    <layers>
+                        <li>Shell</li>
+                        <li>ExosuitLayer_Core</li>
+                    </layers>
+                    <!-- Hits that reach the pilot are stopped by the core's armor, so it covers the head too, as Combat Extended does for
+                         MobileDragoon. Neck is left out: helmets use it on the same layer. -->
+                    <bodyPartGroups>
+                        <li>FullHead</li>
+                        <li>Torso</li>
+                        <li>Shoulders</li>
+                        <li>Arms</li>
+                        <li>Hands</li>
+                        <li>Legs</li>
+                        <li>Feet</li>
+                    </bodyPartGroups>
+                    <renderSkipFlags>
+                        <li>Body</li>
+                    </renderSkipFlags>
+                    <!-- Same as the framework's ModuleApparelCore. -->
+                    <renderNodeProperties>
+                        <li>
+                            <parentTagDef>Root</parentTagDef>
+                            <useGraphic>false</useGraphic>
+                            <debugLabel>Mecha Root</debugLabel>
+                            <tagDef>WGApparel</tagDef>
+                            <skipFlag>WGRoot</skipFlag>
+                            <baseLayer>0</baseLayer>
+                            <subworkerClasses>
+                                <li>Exosuit.PawnRenderSubWorker_OffsetRoot</li>
+                            </subworkerClasses>
+                            <children>
+                                <li>
+                                    <useGraphic>false</useGraphic>
+                                    <debugLabel>Mecha Apparel Body</debugLabel>
+                                    <tagDef>WGApparelBody</tagDef>
+                                    <baseLayer>20</baseLayer>
+                                </li>
+                                <li>
+                                    <useGraphic>false</useGraphic>
+                                    <debugLabel>Mecha Apparel Head</debugLabel>
+                                    <tagDef>WGApparelHead</tagDef>
+                                    <baseLayer>40</baseLayer>
+                                    <workerClass>Exosuit.PawnRenderNodeWorker_InhertHead</workerClass>
+                                </li>
+                            </children>
+                        </li>
+                    </renderNodeProperties>
+                </apparel>
+                <layers>
+                    <defaultData>20</defaultData>
+                </layers>
+                <recipeMaker>
+                    <workAmount>30000</workAmount>
+                </recipeMaker>
+            </li>
+            <li>
+                <flag>isHelmet</flag>
+                <slot>Head</slot>
+                <thingClass>Apparel</thingClass>
+                <hitPoints>25</hitPoints>
+                <hitPointsPerMass>1.5</hitPointsPerMass>
+                <apparel>
+                    <parentTagDef>WGApparelHead</parentTagDef>
+                    <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+                    <layers>
+                        <li>ExosuitLayer_Core</li>
+                    </layers>
+                    <bodyPartGroups>
+                        <li>Neck</li>
+                    </bodyPartGroups>
+                    <renderSkipFlags>
+                        <li>Head</li>
+                    </renderSkipFlags>
+                </apparel>
+                <!-- From behind, the suit's collar covers the helmet. -->
+                <layers>
+                    <defaultData>40</defaultData>
+                    <dataNorth>17</dataNorth>
+                </layers>
+                <recipeMaker>
+                    <workAmount>12000</workAmount>
+                </recipeMaker>
+            </li>
+            <li>
+                <flag>isShoulderPads</flag>
+                <slot>MountLeft</slot>
+                <thingClass>Apparel</thingClass>
+                <hitPoints>13</hitPoints>
+                <hitPointsPerMass>1.5</hitPointsPerMass>
+                <apparel>
+                    <parentTagDef>WGApparelBody</parentTagDef>
+                    <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+                    <layers>
+                        <li>ExosuitLayer_Utility</li>
+                    </layers>
+                    <bodyPartGroups>
+                        <li>Torso</li>
+                    </bodyPartGroups>
+                </apparel>
+                <layers>
+                    <defaultData>45</defaultData>
+                </layers>
+                <recipeMaker>
+                    <workAmount>12000</workAmount>
+                </recipeMaker>
+            </li>
+        </slots>
+
+        <!-- Picked by a part's research; the last match wins. Parts that match none use the first. -->
+        <tiers>
+            <li>
+                <research>VFEP_Warcaskets</research>
+                <factor>1</factor>
+                <recipeUser>TableMachining</recipeUser>
+                <crafting>4</crafting>
+            </li>
+            <li>
+                <research>VFEP_AdvancedWarcaskets</research>
+                <factor>1</factor>
+                <recipeUser>TableMachining</recipeUser>
+                <crafting>5</crafting>
+            </li>
+            <li>
+                <research>VFEP_SpecialisedWarcaskets</research>
+                <factor>1.2</factor>
+                <recipeUser>TableMachining</recipeUser>
+                <crafting>6</crafting>
+            </li>
+            <li>
+                <research>VFEP_SpacerWarcaskets</research>
+                <factor>1.6</factor>
+                <recipeUser>FabricationBench</recipeUser>
+                <crafting>8</crafting>
+            </li>
+            <!-- RimHammer40k - Dreadnought: Combat Extended already gives it about twice the armor of anything else here. -->
+            <li>
+                <research>WC_Dreadnought</research>
+                <factor>1</factor>
+                <recipeUser>FabricationBench</recipeUser>
+                <crafting>8</crafting>
+            </li>
+            <!-- Alpha Mechs: mech master warcasket -->
+            <li>
+                <research>AM_Cryptoharmonization</research>
+                <factor>1.6</factor>
+                <recipeUser>FabricationBench</recipeUser>
+                <crafting>8</crafting>
+            </li>
+            <li>
+                <research>AM_QuantumPulseMessaging</research>
+                <factor>1.6</factor>
+                <recipeUser>FabricationBench</recipeUser>
+                <crafting>8</crafting>
+            </li>
+            <li>
+                <research>AM_VoidLinkConnectivity</research>
+                <factor>1.6</factor>
+                <recipeUser>FabricationBench</recipeUser>
+                <crafting>8</crafting>
+            </li>
+        </tiers>
+    </Operation>
+
+    <!-- VFE Pirates' class for these is an entombing warcasket part. -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_WarcasketShoulders_Guardian"]/thingClass</xpath>
+        <value>
+            <thingClass>WarcasketExosuits.GuardianShoulders</thingClass>
+        </value>
+    </Operation>
+
+    <!-- Refits right shoulder turrets and antennas, which are laid out for dragoons. Dreadnought overrides this list, and is dragoon-sized anyway.
+         distanceFactor pulls them in toward the suit, sizeFactor resizes them, and offsets then nudge them, in cells: (right, 0, up). -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/VFEPirates.WarcasketDef[@Name="VFEP_WarcasketArmorBase"]/modExtensions</xpath>
+        <value>
+            <li Class="WarcasketExosuits.RightMountDrawing">
+                <distanceFactor>0.667</distanceFactor>
+                <sizeFactor>0.8</sizeFactor>
+                <offsets>
+                    <dataNorth>
+                        <offset>(0, 0, -0.02)</offset>
+                    </dataNorth>
+                    <dataEast>
+                        <offset>(0.1, 0, -0.02)</offset>
+                    </dataEast>
+                    <dataSouth>
+                        <offset>(0.02, 0, -0.24)</offset>
+                    </dataSouth>
+                    <dataWest>
+                        <offset>(-0.12, 0, -0.26)</offset>
+                    </dataWest>
+                </offsets>
+            </li>
+        </value>
+    </Operation>
+
+    <!-- Sarcophagus: never shuts down under a living pilot. See Sarcophagus.cs. -->
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Sarcophagus"]/thingClass</xpath>
+        <value>
+            <thingClass>WarcasketExosuits.SarcophagusCore</thingClass>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/VFEPirates.WarcasketDef[defName="VFEP_Warcasket_Sarcophagus"]/comps/li[@Class="Exosuit.CompProperties_ExosuitModule"]</xpath>
+        <value>
+            <compClass>WarcasketExosuits.CompSarcophagusModule</compClass>
+            <capabilities>
+                <li>
+                    <def>WCX_Cap_LifeSupport</def>
+                </li>
+            </capabilities>
+        </value>
+    </Operation>
+
+    <!-- Suits are fitted at maintenance gantries instead. -->
+    <Operation Class="PatchOperationRemove">
+        <xpath>Defs/ThingDef[defName="VFEP_WarcasketFoundry"]/designationCategory</xpath>
+    </Operation>
+
+    <!-- Ideology gear would compete with the suit for layers. MobileDragoon's pilots have this too. -->
+    <Operation Class="PatchOperationAddModExtension">
+        <xpath>Defs/PawnKindDef[apparelTags/li[starts-with(text(), "Warcasket")]]</xpath>
+        <value>
+            <li Class="Exosuit.ModExtension_NoIdeoApparel" />
+        </value>
+    </Operation>
+</Patch>

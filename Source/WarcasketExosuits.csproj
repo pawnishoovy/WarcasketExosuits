@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <RootNamespace>WarcasketExosuits</RootNamespace>
+        <AssemblyName>WarcasketExosuits</AssemblyName>
+        <LangVersion>latest</LangVersion>
+        <OutputPath>../1.7/Assemblies</OutputPath>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <GenerateDependencyFile>false</GenerateDependencyFile>
+        <DebugType>embedded</DebugType>
+        <!-- Keeps the paths of this computer out of the DLL. -->
+        <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+        <!-- Expects this mod in RimWorld's Mods folder, in a Steam library that also has the workshop mods. -->
+        <RimWorld>$(MSBuildThisFileDirectory)..\..\..</RimWorld>
+        <Workshop>$(RimWorld)\..\..\workshop\content\294100</Workshop>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp">
+            <HintPath>$(RimWorld)\Assembly-CSharp.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="UnityStubs">
+            <HintPath>$(RimWorld)\UnityStubs.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="0Harmony">
+            <HintPath>$(Workshop)\2009463077\1.7\Assemblies\0Harmony.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="Exosuit">
+            <HintPath>$(Workshop)\3352894993\1.7\Assemblies\Exosuit.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="Fortified">
+            <HintPath>$(Workshop)\3498575851\1.7\Assemblies\Fortified.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="VEF">
+            <HintPath>$(Workshop)\2023507013\1.7\Assemblies\VEF.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+        <Reference Include="VFEPirates">
+            <HintPath>$(Workshop)\2723801948\1.7\Assemblies\VFEPirates.dll</HintPath>
+            <Private>False</Private>
+        </Reference>
+    </ItemGroup>
+</Project>

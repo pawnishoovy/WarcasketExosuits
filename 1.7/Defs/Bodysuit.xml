@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- Render-only layer behind the suit's joints. VFE Pirates' own bodysuit hangs off the pawn's body, which exosuit cores hide. -->
+    <ThingDef ParentName="ModuleApparelBase">
+        <defName>WCX_Bodysuit</defName>
+        <label>warcasket bodysuit</label>
+        <description>Basic bodysuit that serves as a base for warcasket shells.</description>
+        <graphicData>
+            <texPath>Things/Pawn/Warcasketlike/WarcasketBodysuit/WarcasketBodysuit</texPath>
+        </graphicData>
+        <apparel>
+            <wornGraphicPath>Things/Pawn/Warcasketlike/WarcasketBodysuit/WarcasketBodysuit</wornGraphicPath>
+            <bodyPartGroups>
+                <li>Torso</li>
+            </bodyPartGroups>
+            <layers>
+                <li>OnSkin</li>
+            </layers>
+            <drawData>
+                <defaultData>
+                    <layer>15</layer>
+                </defaultData>
+            </drawData>
+        </apparel>
+        <colorGenerator IsNull="True" />
+    </ThingDef>
+</Defs>
